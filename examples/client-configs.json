@@ -1,0 +1,97 @@
+{
+  "_readme": "Reference MCP client configurations for a freebase.cloud MySQL connection named 'billing'. Each block goes in a different file — copy the one you need, do not paste this whole document anywhere. Replace YOUR_TOKEN; the token is the credential, so prefer a prompted input where the client supports one (see vs_code below).",
+
+  "claude_code__dot_mcp_json": {
+    "mcpServers": {
+      "billing": {
+        "type": "http",
+        "url": "https://freebase.cloud/api/mcp/YOUR_TOKEN"
+      }
+    }
+  },
+
+  "cursor__dot_cursor_mcp_json": {
+    "mcpServers": {
+      "billing": {
+        "url": "https://freebase.cloud/api/mcp/YOUR_TOKEN"
+      }
+    }
+  },
+
+  "windsurf__codeium_windsurf_mcp_config_json": {
+    "mcpServers": {
+      "billing": {
+        "serverUrl": "https://freebase.cloud/api/mcp/YOUR_TOKEN"
+      }
+    }
+  },
+
+  "cline__mcp_settings": {
+    "mcpServers": {
+      "billing": {
+        "type": "streamableHttp",
+        "url": "https://freebase.cloud/api/mcp/YOUR_TOKEN",
+        "disabled": false,
+        "autoApprove": []
+      }
+    }
+  },
+
+  "vs_code__dot_vscode_mcp_json": {
+    "inputs": [
+      {
+        "type": "promptString",
+        "id": "billing-token",
+        "description": "freebase.cloud MCP token (MySQL connection)",
+        "password": true
+      }
+    ],
+    "servers": {
+      "billing": {
+        "type": "http",
+        "url": "https://freebase.cloud/api/mcp/${input:billing-token}"
+      }
+    }
+  },
+
+  "gemini_cli__settings_json": {
+    "mcpServers": {
+      "billing": {
+        "httpUrl": "https://freebase.cloud/api/mcp/YOUR_TOKEN",
+        "timeout": 5000
+      }
+    }
+  },
+
+  "zed__settings_json": {
+    "context_servers": {
+      "billing": {
+        "url": "https://freebase.cloud/api/mcp/YOUR_TOKEN"
+      }
+    }
+  },
+
+  "openai_responses_api__request_body": {
+    "model": "gpt-5.6",
+    "tools": [
+      {
+        "type": "mcp",
+        "server_label": "billing",
+        "server_description": "Free cloud MySQL 8.0 — invoicing ledger. Query and store structured data.",
+        "server_url": "https://freebase.cloud/api/mcp/YOUR_TOKEN",
+        "require_approval": "never"
+      }
+    ],
+    "input": "How much is currently outstanding across all sent invoices?"
+  },
+
+  "_gotchas": [
+    "Claude Code: a url entry with no type field is a hard error. Use \"http\" or the alias \"streamable-http\".",
+    "Cursor: the opposite — no type field at all; the presence of url marks the server remote.",
+    "Windsurf (documented as Devin Desktop): the key is serverUrl, not url.",
+    "Cline uses camelCase streamableHttp; Roo Code uses kebab-case streamable-http. They are not interchangeable.",
+    "Gemini CLI settings.json: url means SSE (deprecated transport). Streamable HTTP is httpUrl.",
+    "Warp: paste only the inner object, without the mcpServers wrapper.",
+    "Every client uses Auth: None. The token is a path segment, so no Authorization header is ever needed."
+  ]
+}

@@ -1,0 +1,23 @@
+# GitHub repo metadata for freebase-cloud/free-mysql-mcp-server
+
+DESCRIPTION (About field / Google title tag):
+Free MySQL MCP server — give Claude, ChatGPT and Cursor a free cloud MySQL 8 database over MCP
+
+HOMEPAGE:
+https://freebase.cloud
+
+TOPICS (14):
+mcp
+mcp-server
+mysql
+mysql8
+database
+claude
+chatgpt
+cursor
+ai-agent
+free
+sql
+llm-tools
+model-context-protocol
+dbaas
